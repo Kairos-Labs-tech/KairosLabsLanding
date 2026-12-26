@@ -33,7 +33,7 @@ const products = [
       { dt: 'Team', dd: 'Nikhil Y N · Praneel S · Karan R A · Manichandan M', mono: true },
       { dt: 'Feedback wanted from', dd: 'Researchers, academics, lawyers, and anyone conducting literature reviews or dissatisfied with existing discovery systems.' },
     ],
-    note: <>status: works today, but only if you're a developer<br />no web page yet, that's the next thing we build</>,
+    note: <>status: works today, but only if you&apos;re a developer<br />no web page yet, that&apos;s the next thing we build</>,
   },
   {
     greek: 'Γ΄',
