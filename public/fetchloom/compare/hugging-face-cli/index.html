@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchloom vs the Hugging Face CLI (hf, huggingface-cli)</title>
+<meta name="description" content="hf download (formerly huggingface-cli) fetches from the Hugging Face Hub. fetchloom keeps one lock file across the Hub, Zenodo, Kaggle and more.">
+<link rel="canonical" href="https://kairoslab.in/fetchloom/compare/hugging-face-cli">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fetchloom">
+<meta property="og:title" content="fetchloom vs the Hugging Face CLI (hf, huggingface-cli)">
+<meta property="og:description" content="hf download (formerly huggingface-cli) fetches from the Hugging Face Hub. fetchloom keeps one lock file across the Hub, Zenodo, Kaggle and more.">
+<meta property="og:url" content="https://kairoslab.in/fetchloom/compare/hugging-face-cli">
+<meta property="og:image" content="https://kairoslab.in/fetchloom/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="fetchloom: a lockfile for research data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfdfc">
+<link rel="icon" href="/fetchloom/assets/pin.svg" type="image/svg+xml">
+<link rel="preload" href="/fetchloom/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fetchloom/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fetchloom/assets/site.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("fl-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#121613"}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "fetchloom", "item": "https://kairoslab.in/fetchloom"}, {"@type": "ListItem", "position": 2, "name": "fetchloom vs the Hugging Face CLI (hf, huggingface-cli)", "item": "https://kairoslab.in/fetchloom/compare/hugging-face-cli"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap top" aria-label="Site">
+  <a class="brand" href="/fetchloom"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20L13 9"/><circle cx="15" cy="7" r="5"/></svg>fetchloom</a>
+  <div>
+    <a href="https://nikhil-yn-aix.github.io/fetchloom/">Docs</a>
+    <a href="https://github.com/nikhil-yn-aix/fetchloom">GitHub</a>
+    <button type="button" class="theme" hidden>Dark</button>
+  </div>
+</nav>
+<main id="main">
+<article class="wrap page">
+<p class="crumb"><a href="/fetchloom">fetchloom</a> / compare</p>
+<h1>fetchloom or the Hugging Face CLI?</h1>
+<p class="lede">The <code>huggingface-cli</code> command was renamed to <code>hf</code> and later removed <a href="#s1">[1]</a>. Short answer: if everything you use is on the Hub and you upload there too, <code>hf</code> is the natural choice. If a project draws on several sources, or you want the exact versions written into your repository for you, that's what fetchloom adds.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th></th><th>fetchloom</th><th>hf</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sources</th><td>Hugging Face, Zenodo, Kaggle, GEO, S3, DOIs, plain links and more</td><td>The Hugging Face Hub <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Pinning a version</th><td><code>add</code> records the commit and each file's SHA-256 in <code>data.lock</code></td><td><code>--revision</code> takes a commit, branch or tag; you keep the commit in your own script or config <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Project lock file</th><td>Yes</td><td>The CLI guide doesn't describe one <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Checking files</th><td>Every download is checked against the pin</td><td><code>hf cache verify</code> checks against the Hub's checksums <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Cache</th><td>One cache by SHA-256, placed into each project's <code>data/</code></td><td>A central cache by hash with snapshots per revision, shared across libraries <a href="#s3">[3]</a></td></tr>
+<tr><th scope="row">Uploading, models, Spaces</th><td>No uploading to sites; reads <code>hf:models/…</code> and <code>hf:spaces/…</code></td><td>Yes <a href="#s2">[2]</a></td></tr>
+</tbody>
+</table></div>
+<h2>Using both</h2>
+<p>A Hugging Face key saved by <code>hf auth login</code> is in the place fetchloom reads and writes it, so the two share a sign-in (<a href="https://nikhil-yn-aix.github.io/fetchloom/user/commands/auth/">auth</a>).</p>
+<h2>About speed</h2>
+<p>In the 0.1.0 benchmark's live session, a Hugging Face download took 11.9 s with fetchloom and 14.2 s with <code>hf</code>. That was one session on the live internet, so it gets no verdict. <a href="https://nikhil-yn-aix.github.io/fetchloom/user/speed/">Details</a>.</p>
+<h2>Sources</h2>
+<p class="small">Checked on 26 December 2026.</p>
+<ol class="small">
+<li id="s1"><a href="https://huggingface.co/docs/huggingface_hub/main/en/concepts/migration">huggingface_hub: migrating to v1.0</a></li>
+<li id="s2"><a href="https://huggingface.co/docs/huggingface_hub/guides/cli">Hugging Face: command line interface</a></li>
+<li id="s3"><a href="https://huggingface.co/docs/huggingface_hub/guides/manage-cache">Hugging Face: understand caching</a></li>
+</ol>
+</article>
+
+</main>
+<footer class="wrap foot"><div>Made by Nikhil Y N</div><a href="https://kairoslab.in/">kairoslab.in</a></footer>
+<script src="/fetchloom/assets/common.js" defer></script>
+</body>
+</html>

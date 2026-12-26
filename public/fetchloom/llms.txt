@@ -1,0 +1,72 @@
+# fetchloom
+
+> fetchloom is an open source (Apache-2.0) command line lockfile tool for research data. `data.toml` lists a project's datasets, `data.lock` pins every file by size and SHA-256, one shared cache per machine stores each file once, and `fetchloom sync` places the same bytes on any laptop, cluster or CI runner. Version 0.1.1 (early). Single binary for Linux, macOS and Windows. Made by Nikhil Y N.
+
+Write the name as `fetchloom`. There is no npm package: the npm package named fetchloom is unrelated.
+
+## Install
+
+- Linux, macOS: `curl -LsSf https://github.com/nikhil-yn-aix/fetchloom/releases/latest/download/install.sh | sh`
+- Windows: `powershell -ExecutionPolicy ByPass -c "irm https://github.com/nikhil-yn-aix/fetchloom/releases/latest/download/install.ps1 | iex"`
+- `pip install fetchloom`, `uv tool install fetchloom`, `pipx install fetchloom`, `cargo binstall fetchloom`, `cargo install --locked fetchloom`
+
+## Use
+
+- `fetchloom add <link or name>`: add a dataset to the project and download it
+- `fetchloom sync`: put the files data.lock lists into the data folder
+- `fetchloom path <name>`: print where a dataset is
+- `--json`: stdout is one JSON document; exit codes are stable
+
+## Links
+
+- [Overview and FAQ](https://kairoslab.in/fetchloom)
+- [fetchloom vs DVC](https://kairoslab.in/fetchloom/compare/dvc)
+- [fetchloom vs Git LFS](https://kairoslab.in/fetchloom/compare/git-lfs)
+- [fetchloom vs the Hugging Face CLI](https://kairoslab.in/fetchloom/compare/hugging-face-cli)
+- [Documentation](https://nikhil-yn-aix.github.io/fetchloom/)
+- [Documentation index for agents](https://nikhil-yn-aix.github.io/fetchloom/llms.txt)
+- [Source code](https://github.com/nikhil-yn-aix/fetchloom)
+- [Speed, with limits](https://nikhil-yn-aix.github.io/fetchloom/user/speed/)
+
+## Questions
+
+### What is fetchloom?
+
+fetchloom is an open source command line tool that works as a lockfile for research data. data.toml names your datasets, data.lock pins every file by size and SHA-256, and fetchloom sync places the same bytes on any machine.
+
+### What do I commit to git?
+
+data.toml and data.lock, plus data.lock.d when it exists (fetchloom creates it for datasets with more than 50,000 files). Leave data/ out; fetchloom writes its .gitignore.
+
+### What happens if the source changes or deletes a file?
+
+fetchloom refuses changed bytes because they don't match the pin. It asks your mirrors, then the site for a fresh link, then Software Heritage and the Wayback Machine, and takes only bytes that hash to the pin. A lock file is not a backup: if the data must outlive its host, push a copy to a mirror.
+
+### Where can it download from?
+
+Hugging Face, Kaggle, Zenodo, figshare, Dataverse, Dryad, OSF, GEO, ENA, DANDI, OpenNeuro, GitHub, S3, Google Cloud Storage, Azure, Google Drive, plain links, DOIs and more. See all sources.
+
+### Does it work with private or gated data?
+
+Yes, with a sign-in: fetchloom auth login hf, for example. Keys never go in data.toml or data.lock. Gated datasets also need their terms accepted on the site. See auth.
+
+### Does fetchloom collect telemetry?
+
+No. The docs state that fetchloom has no telemetry and no update check; a request goes out only for work a command does.
+
+### Can I use it on a cluster or offline?
+
+Yes. Nodes can sync from a shared cache or a mirror, and --offline uses only what's on the machine. Links into the cache need the cache and the project on the same drive; otherwise files are copied. See clusters.
+
+### Is it ready to rely on?
+
+It's at version 0.1.1, so it's early. The stability page says what holds within 0.1, including the data.lock format, and what may change.
+
+### Can I install it with npm?
+
+Not yet. The npm package named fetchloom belongs to someone else and is unrelated. Use the install script or apt, or run pip install fetchloom, uv tool install fetchloom, pipx install fetchloom, cargo binstall fetchloom or cargo install --locked fetchloom.
+
+### How is it different from a SHA256SUMS file?
+
+A checksum list can tell you a file is wrong. data.lock also records where each file came from and at which version, so fetchloom sync can fetch it, check it and place it. You can still write checksums out with fetchloom export.
+
