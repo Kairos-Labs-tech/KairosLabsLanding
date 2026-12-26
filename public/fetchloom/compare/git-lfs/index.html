@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchloom vs Git LFS for research datasets</title>
+<meta name="description" content="Git LFS stores your large files on an LFS server behind git. fetchloom leaves datasets at their source and commits only a SHA-256 lock file.">
+<link rel="canonical" href="https://kairoslab.in/fetchloom/compare/git-lfs">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fetchloom">
+<meta property="og:title" content="fetchloom vs Git LFS for research datasets">
+<meta property="og:description" content="Git LFS stores your large files on an LFS server behind git. fetchloom leaves datasets at their source and commits only a SHA-256 lock file.">
+<meta property="og:url" content="https://kairoslab.in/fetchloom/compare/git-lfs">
+<meta property="og:image" content="https://kairoslab.in/fetchloom/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="fetchloom: a lockfile for research data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfdfc">
+<link rel="icon" href="/fetchloom/assets/pin.svg" type="image/svg+xml">
+<link rel="preload" href="/fetchloom/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fetchloom/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fetchloom/assets/site.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("fl-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#121613"}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "fetchloom", "item": "https://kairoslab.in/fetchloom"}, {"@type": "ListItem", "position": 2, "name": "fetchloom vs Git LFS for research datasets", "item": "https://kairoslab.in/fetchloom/compare/git-lfs"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap top" aria-label="Site">
+  <a class="brand" href="/fetchloom"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20L13 9"/><circle cx="15" cy="7" r="5"/></svg>fetchloom</a>
+  <div>
+    <a href="https://nikhil-yn-aix.github.io/fetchloom/">Docs</a>
+    <a href="https://github.com/nikhil-yn-aix/fetchloom">GitHub</a>
+    <button type="button" class="theme" hidden>Dark</button>
+  </div>
+</nav>
+<main id="main">
+<article class="wrap page">
+<p class="crumb"><a href="/fetchloom">fetchloom</a> / compare</p>
+<h1>fetchloom or Git LFS?</h1>
+<p class="lede">Short answer: use Git LFS for large files that belong to your repository and that you're allowed to re-host. Use fetchloom for datasets that are already published somewhere and should be fetched from there.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th></th><th>fetchloom</th><th>Git LFS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Main job</th><td>Pin published datasets and place the same bytes everywhere</td><td>Version large files through git <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">What goes in git</th><td>One lock file listing every file</td><td>A small pointer file in place of each large file <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">Recorded hash</th><td>SHA-256 and size</td><td>SHA-256 and size <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Where the bytes live</th><td>At the source; a cache on your machine; an optional mirror</td><td>On a remote LFS server such as GitHub's <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">Per-file limit on GitHub</th><td>Not stored on GitHub</td><td>2 GB on Free and Pro, 4 GB on Team, 5 GB on Enterprise Cloud <a href="#s3">[3]</a></td></tr>
+<tr><th scope="row">Finding datasets</th><td><code>fetchloom search</code></td><td>Not part of it; you add files you already have</td></tr>
+</tbody>
+</table></div>
+<h2>Choose Git LFS when</h2>
+<ul><li>The files are yours, change with the code, and should travel with the repository.</li><li>Your team wants nothing but git commands.</li></ul>
+<h2>Choose fetchloom when</h2>
+<ul><li>The dataset has a home already and you'd rather not upload it again, or its license doesn't let you.</li><li>Files are too large for your git host's LFS limits.</li><li>Several projects on one machine use the same data.</li></ul>
+<h2>What to keep in mind</h2>
+<p>With Git LFS you control the copy. With fetchloom alone, the source controls whether a file is still there. fetchloom refuses changed bytes, but it can't bring back deleted ones without a cache, a mirror or a web archive that has them.</p>
+<h2>Sources</h2>
+<p class="small">Checked on 26 December 2026.</p>
+<ol class="small">
+<li id="s1"><a href="https://git-lfs.com/">git-lfs.com</a></li>
+<li id="s2"><a href="https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md">Git LFS pointer file specification</a></li>
+<li id="s3"><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage">GitHub: about Git Large File Storage</a></li>
+</ol>
+</article>
+
+</main>
+<footer class="wrap foot"><div>Made by Nikhil Y N</div><a href="https://kairoslab.in/">kairoslab.in</a></footer>
+<script src="/fetchloom/assets/common.js" defer></script>
+</body>
+</html>

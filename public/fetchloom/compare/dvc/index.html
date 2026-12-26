@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fetchloom vs DVC: which to use for research data</title>
+<meta name="description" content="DVC versions the data and models you produce. fetchloom pins data that others publish, by size and SHA-256. An honest comparison with sources.">
+<link rel="canonical" href="https://kairoslab.in/fetchloom/compare/dvc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fetchloom">
+<meta property="og:title" content="fetchloom vs DVC: which to use for research data">
+<meta property="og:description" content="DVC versions the data and models you produce. fetchloom pins data that others publish, by size and SHA-256. An honest comparison with sources.">
+<meta property="og:url" content="https://kairoslab.in/fetchloom/compare/dvc">
+<meta property="og:image" content="https://kairoslab.in/fetchloom/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="fetchloom: a lockfile for research data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfdfc">
+<link rel="icon" href="/fetchloom/assets/pin.svg" type="image/svg+xml">
+<link rel="preload" href="/fetchloom/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fetchloom/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fetchloom/assets/site.css">
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("fl-theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#121613"}}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "fetchloom", "item": "https://kairoslab.in/fetchloom"}, {"@type": "ListItem", "position": 2, "name": "fetchloom vs DVC: which to use for research data", "item": "https://kairoslab.in/fetchloom/compare/dvc"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="wrap top" aria-label="Site">
+  <a class="brand" href="/fetchloom"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20L13 9"/><circle cx="15" cy="7" r="5"/></svg>fetchloom</a>
+  <div>
+    <a href="https://nikhil-yn-aix.github.io/fetchloom/">Docs</a>
+    <a href="https://github.com/nikhil-yn-aix/fetchloom">GitHub</a>
+    <button type="button" class="theme" hidden>Dark</button>
+  </div>
+</nav>
+<main id="main">
+<article class="wrap page">
+<p class="crumb"><a href="/fetchloom">fetchloom</a> / compare</p>
+<h1>fetchloom or DVC?</h1>
+<p class="lede">Short answer: if your team creates and changes the data, or you want pipelines and experiment tracking, use DVC. If your project depends on data someone else publishes and you want every clone to get the same files from where they're published, fetchloom is the smaller fit. A project can reasonably use both.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th></th><th>fetchloom</th><th>DVC</th></tr></thead>
+<tbody>
+<tr><th scope="row">Main job</th><td>Pin published datasets and place the same bytes everywhere</td><td>Version data and models with git, run pipelines, track experiments <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">What goes in git</th><td><code>data.toml</code>, <code>data.lock</code></td><td><code>.dvc</code> metadata files <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">How a clone gets data</th><td><code>fetchloom sync</code>, from the original sources or a mirror</td><td><code>dvc pull</code>, from a remote you set up (S3, Azure, Google Drive, SSH, a folder…) <a href="#s1">[1]</a></td></tr>
+<tr><th scope="row">External links</th><td>Sources by name or id; every file pinned with SHA-256</td><td><code>dvc import-url</code> tracks S3, Azure, GS, SSH, HDFS, HTTP, WebDAV and local paths, and <code>dvc update</code> refreshes them <a href="#s2">[2]</a></td></tr>
+<tr><th scope="row">Recorded hash</th><td>SHA-256</td><td>MD5 for tracked files; HTTP imports record an ETag <a href="#s2">[2]</a> <a href="#s3">[3]</a></td></tr>
+<tr><th scope="row">Cache and links</th><td>One cache per machine by default; reflink, hardlink or copy</td><td>Reflink or copy by default; hardlink and symlink by setting. A cache can be shared across projects and users by setting <a href="#s4">[4]</a> <a href="#s5">[5]</a></td></tr>
+<tr><th scope="row">Pipelines, experiments</th><td>No</td><td>Yes <a href="#s1">[1]</a></td></tr>
+</tbody>
+</table></div>
+<h2>Choose DVC when</h2>
+<ul><li>You generate or edit datasets and need their history.</li><li>You want pipeline stages that rebuild outputs, or experiment tracking.</li><li>You already run a storage remote your whole team can reach.</li></ul>
+<h2>Choose fetchloom when</h2>
+<ul><li>The data lives on Hugging Face, Zenodo, Kaggle, GEO or another public site, and you don't want to host a second copy.</li><li>A reader of your paper should get the files without access to your storage.</li><li>You want a single binary that works from any language, with Python and R helpers if you need them.</li></ul>
+<h2>What fetchloom doesn't do</h2>
+<p>No pipelines and no experiment tracking. A lock file is not a backup: if a source drops a file, you need a cache or <a href="https://nikhil-yn-aix.github.io/fetchloom/user/guides/teams/#mirrors">mirror</a> that has it.</p>
+<h2>Sources</h2>
+<p class="small">Checked on 26 December 2026. Tools change; tell us if something here is out of date by <a href="https://github.com/nikhil-yn-aix/fetchloom/issues">opening an issue</a>.</p>
+<ol class="small">
+<li id="s1"><a href="https://doc.dvc.org/start">DVC: Get Started</a></li>
+<li id="s2"><a href="https://doc.dvc.org/command-reference/import-url">DVC: import-url</a></li>
+<li id="s3"><a href="https://doc.dvc.org/user-guide/project-structure/dvc-files">DVC: .dvc files</a></li>
+<li id="s4"><a href="https://doc.dvc.org/user-guide/data-management/large-dataset-optimization">DVC: large dataset optimization</a></li>
+<li id="s5"><a href="https://doc.dvc.org/user-guide/how-to/share-a-dvc-cache">DVC: share a cache</a></li>
+</ol>
+</article>
+
+</main>
+<footer class="wrap foot"><div>Made by Nikhil Y N</div><a href="https://kairoslab.in/">kairoslab.in</a></footer>
+<script src="/fetchloom/assets/common.js" defer></script>
+</body>
+</html>
